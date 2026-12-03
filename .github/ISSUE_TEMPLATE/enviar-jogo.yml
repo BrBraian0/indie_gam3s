@@ -1,0 +1,88 @@
+name: Enviar um jogo
+description: Divulgue o seu jogo indie na vitrine
+title: "[Jogo] "
+labels: ["novo-jogo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha os campos abaixo. Os marcados com * são obrigatórios.
+        Para a capa, arraste a imagem para o campo "Capa".
+  - type: input
+    id: titulo
+    attributes:
+      label: Título do jogo
+    validations:
+      required: true
+  - type: input
+    id: dev
+    attributes:
+      label: Nome do dev ou estúdio
+    validations:
+      required: true
+  - type: input
+    id: generos
+    attributes:
+      label: Gêneros
+      description: Separe por vírgula. Ex.: Corrida, Arcade
+    validations:
+      required: true
+  - type: input
+    id: plataformas
+    attributes:
+      label: Plataformas
+      description: Ex.: PC, Android, iOS, Navegador
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição curta
+      description: De 1 a 2 frases sobre o jogo.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link do jogo
+      description: itch.io, Steam, Google Play, site…
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Lançado
+        - Em desenvolvimento
+        - Demo
+    validations:
+      required: true
+  - type: textarea
+    id: capa
+    attributes:
+      label: Capa
+      description: Arraste uma imagem (print ou arte) para cá. Se não tiver, deixe em branco.
+  - type: input
+    id: ano
+    attributes:
+      label: Ano (opcional)
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (opcional)
+      description: Ex.: pixel art, multiplayer, relaxante
+  - type: input
+    id: jogar
+    attributes:
+      label: Link para jogar no navegador (opcional)
+  - type: checkboxes
+    id: aceite
+    attributes:
+      label: Confirmações
+      options:
+        - label: O jogo é meu (ou tenho autorização do autor para divulgá-lo).
+          required: true
+        - label: O conteúdo é adequado para todos os públicos.
+          required: true

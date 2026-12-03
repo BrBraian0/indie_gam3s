@@ -40,7 +40,7 @@
   (function () {
     var host = location.hostname, path = location.pathname.split("/").filter(Boolean);
     if (host.endsWith(".github.io") && path[0]) {
-      $("issue-link").href = "https://github.com/" + host.split(".")[0] + "/" + path[0] + "/issues/new";
+      $("issue-link").href = "https://github.com/" + host.split(".")[0] + "/" + path[0] + "/issues/new?template=enviar-jogo.yml";
     }
   })();
 

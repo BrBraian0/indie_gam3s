@@ -181,3 +181,17 @@ h1 span { color: var(--hl); }
 }
 .modal-card .play { flex: 1 1 100%; max-width: none; }
 .modal-card .pill { flex: 1; text-align: center; }
+
+/* aba de envio */
+.send { border-radius: 24px; padding: 22px; margin-top: 26px; }
+.send h2 { font-size: 1.4rem; margin-bottom: 6px; }
+.send h3 { font-size: 1.05rem; margin: 20px 0 8px; color: var(--blue-txt); }
+.send p { margin: 0 0 6px; }
+.steps, .fields { margin: 0; padding-left: 1.3em; }
+.steps li, .fields li { margin: 6px 0; }
+.steps { list-style: none; counter-reset: s; padding-left: 0; }
+.steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; }
+.steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; background: #3b82f6; color: #fff; font-weight: 700; font-size: .85rem; margin-top: 1px; }
+.fields .opt { color: var(--muted); list-style: none; margin-left: -1.3em; }
+.btnacc.big { display: block; text-align: center; margin: 22px 0 10px; padding: 15px 20px; font-size: 1.05rem; }

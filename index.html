@@ -12,7 +12,7 @@
   <meta property="og:description" content="Descubra e divulgue jogos indie. Sem anúncios, sem rastreadores.">
   <meta property="og:image" content="https://brbraian0.github.io/indie_gam3s/img/preview.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -50,12 +50,35 @@
       <p id="empty" class="muted" hidden>Nenhum jogo encontrado.</p>
     </section>
 
-    <section id="enviar" class="promo glass">
-      <div>
-        <h2>Faz jogos?</h2>
-        <p>Divulgue o seu na vitrine, é grátis. Abra uma issue no GitHub com título, dev, gêneros, plataformas, descrição curta, link e status.</p>
-      </div>
-      <a id="issue-link" class="btnacc" href="https://github.com/BrBraian0/indie_gam3s/issues/new" target="_blank" rel="noopener">Enviar jogo</a>
+    <section id="enviar" class="send glass">
+      <h2>Divulgue o seu jogo</h2>
+      <p class="muted">É grátis. Você precisa de uma conta no GitHub (também grátis).</p>
+
+      <h3>Como enviar</h3>
+      <ol class="steps">
+        <li><span>Toque em <b>Enviar jogo</b> abaixo. Se pedir, entre na sua conta do GitHub ou crie uma.</span></li>
+        <li><span>Preencha o formulário com os dados do seu jogo (veja a lista).</span></li>
+        <li><span>Arraste a imagem de capa para o campo <b>Capa</b>.</span></li>
+        <li><span>Toque em <b>Submit new issue</b> (Enviar) para mandar.</span></li>
+        <li><span>Pronto: o jogo é adicionado à vitrine depois de revisado.</span></li>
+      </ol>
+
+      <h3>O que enviar</h3>
+      <ul class="fields">
+        <li><b>Título</b> do jogo</li>
+        <li><b>Nome do dev</b> ou estúdio</li>
+        <li><b>Gêneros</b> (ex.: Corrida, Aventura)</li>
+        <li><b>Plataformas</b> (PC, Android, iOS, Navegador)</li>
+        <li><b>Descrição curta</b>, de 1 a 2 frases</li>
+        <li><b>Link</b> do jogo (itch.io, Steam, site…)</li>
+        <li><b>Status:</b> Lançado, Em desenvolvimento ou Demo</li>
+        <li><b>Imagem de capa</b> (print ou arte)</li>
+        <li class="opt">Opcional: ano, tags e link para jogar no navegador</li>
+      </ul>
+      <p class="muted small">Só envie jogos seus ou com autorização do autor. Podemos recusar ou remover conteúdo inadequado.</p>
+
+      <a id="issue-link" class="btnacc big" href="https://github.com/BrBraian0/indie_gam3s/issues/new?template=enviar-jogo.yml" target="_blank" rel="noopener">Enviar jogo</a>
+      <p class="muted small">Não tem GitHub? <a id="no-gh" href="https://github.com/signup" target="_blank" rel="noopener">Criar conta grátis</a>.</p>
     </section>
 
     <section id="sobre" class="about">
@@ -89,7 +112,7 @@
     </div>
   </div>
 
-  <script src="games.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="games.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

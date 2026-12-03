@@ -122,3 +122,18 @@ h2 { margin: 0 0 14px; font-size: 1.6rem; }
   .topbar nav a { font-size: .85rem; white-space: nowrap; }
   .topbar nav a[href="#sobre"] { display: none; }
 }
+
+/* tema claro */
+:root[data-theme="light"] {
+  --bg: #f4f5fb; --panel: #ffffff; --panel-2: #e9ebf7; --text: #1a1c33; --muted: #5b6088;
+  --accent: #6a49f0; --accent-2: #0a8f6c;
+}
+:root[data-theme="light"] body { background: radial-gradient(1200px 600px at 20% -10%, #e4defc 0%, var(--bg) 60%); }
+:root[data-theme="light"] .topbar { background: rgba(244,245,251,.88); border-bottom-color: #0001; }
+:root[data-theme="light"] .card, :root[data-theme="light"] .filters input, :root[data-theme="light"] .filters select { border-color: #0001; }
+:root[data-theme="light"] .btn { border-color: #0002; }
+:root[data-theme="light"] .btn.primary { color: #fff; }
+.brand { display: inline-flex; align-items: center; gap: 8px; }
+.icon-btn { background: var(--panel-2); color: var(--text); border: 1px solid #ffffff18; border-radius: 10px;
+  width: 36px; height: 36px; cursor: pointer; font-size: 1.1rem; }
+.topbar nav { align-items: center; }

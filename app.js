@@ -269,6 +269,15 @@
     ["destaque", "jogos", "mods", "enviar", "sobre"].forEach(function (id) { var x = $(id); if (x) io.observe(x); });
   }
 
+  // ---------- tela "como divulgar" ----------
+  function route() {
+    var on = location.hash === "#enviar";
+    document.body.classList.toggle("only-enviar", on);
+    if (on) window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
   renderFeatured(); renderTabs(); renderList(); renderModTabs(); renderMods(); openFromHash();
   window.addEventListener("hashchange", function () { if (modal.hidden) openFromHash(); });
 })();

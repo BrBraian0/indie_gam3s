@@ -223,3 +223,12 @@ body.only-enviar .wrap > *:not(.top):not(#enviar) { display: none; }
 .cta { margin: 26px 0 6px; display: flex; }
 .cta .btnacc { flex: 1; margin: 0; text-align: center; }
 .back { display: inline-block; margin-bottom: 14px; color: var(--blue-txt); font-weight: 700; text-decoration: none; }
+
+.quick { margin: 22px 0 4px; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.quick h3 { margin: 0; }
+.quick p { margin: 0; }
+.f { display: flex; flex-direction: column; gap: 5px; font-size: .85rem; color: var(--muted); }
+.f input, .f select { font: inherit; font-size: 1rem; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line);
+  background: rgba(0,0,0,.25); color: var(--text); min-width: 0; }
+:root[data-theme="light"] .f input, :root[data-theme="light"] .f select { background: rgba(255,255,255,.8); }
+.quick .btnacc { text-align: center; margin: 4px 0 0; }

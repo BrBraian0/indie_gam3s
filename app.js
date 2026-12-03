@@ -241,6 +241,71 @@
   }
   $("search").addEventListener("input", renderMods);
 
+  // ---------- atalho: ler manifest.json do .zip do mod ----------
+  (function () {
+    var zipIn = $("q-zip"); if (!zipIn) return;
+    var F = { nome: $("q-nome"), versao: $("q-versao"), jogo: $("q-jogo"), autor: $("q-autor"),
+      cat: $("q-cat"), desc: $("q-desc"), req: $("q-req"), link: $("q-link") };
+    var status = $("q-status"), go = $("q-go");
+    var formBase = function () {
+      var h = location.hostname, p = location.pathname.split("/").filter(Boolean);
+      var who = h.endsWith(".github.io") && p[0] ? h.split(".")[0] + "/" + p[0] : "BrBraian0/indie_gam3s";
+      return "https://github.com/" + who + "/issues/new?template=enviar-mod.yml";
+    };
+    function readManifest(buf) {
+      var v = new DataView(buf), n = buf.byteLength, e = -1, i;
+      for (i = n - 22; i >= Math.max(0, n - 70000); i--) { if (v.getUint32(i, true) === 0x06054b50) { e = i; break; } }
+      if (e < 0) return Promise.reject(new Error("zip"));
+      var count = v.getUint16(e + 10, true), p = v.getUint32(e + 16, true), found = null;
+      for (i = 0; i < count; i++) {
+        if (v.getUint32(p, true) !== 0x02014b50) break;
+        var method = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true),
+            nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true),
+            off = v.getUint32(p + 42, true),
+            name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nl));
+        if (/(^|\/)manifest\.json$/i.test(name) && (!found || name.length < found.name.length)) found = { name: name, method: method, csize: csize, off: off };
+        p += 46 + nl + xl + cl;
+      }
+      if (!found) return Promise.resolve(null);
+      var lo = found.off, ln = v.getUint16(lo + 26, true), lx = v.getUint16(lo + 28, true);
+      var data = new Uint8Array(buf, lo + 30 + ln + lx, found.csize);
+      if (found.method === 0) return Promise.resolve(new TextDecoder().decode(data));
+      if (found.method !== 8 || !window.DecompressionStream) return Promise.reject(new Error("metodo"));
+      var ds = new DecompressionStream("deflate-raw");
+      return new Response(new Blob([data]).stream().pipeThrough(ds)).text();
+    }
+    function fromManifest(txt) {
+      var m = JSON.parse(txt.replace(/^﻿/, ""));
+      if (m.name) F.nome.value = String(m.name).replace(/_/g, " ");
+      if (m.version_number) F.versao.value = m.version_number;
+      if (m.description) F.desc.value = m.description;
+      if (m.website_url) F.link.value = m.website_url;
+      var reqs = (m.dependencies || []).map(function (d) { return String(d).split("-").slice(1, -1).join("-") || d; })
+        .map(function (d) { return d.replace(/Pack_.*|Pack$/i, "").replace(/_/g, " "); });
+      if (reqs.length) F.req.value = reqs.join(", ");
+    }
+    zipIn.addEventListener("change", function () {
+      var f = zipIn.files[0]; if (!f) return;
+      status.textContent = "Lendo o arquivo…";
+      if (!F.nome.value) F.nome.value = f.name.replace(/\.zip$/i, "").replace(/[_-]+/g, " ");
+      f.arrayBuffer().then(readManifest).then(function (txt) {
+        if (txt) { fromManifest(txt); status.textContent = "Dados lidos do manifest.json. Confira e complete o que faltar."; }
+        else status.textContent = "Não achei manifest.json no zip. Preencha os campos abaixo.";
+      }).catch(function () { status.textContent = "Não consegui ler o zip. Preencha os campos abaixo."; });
+    });
+    go.addEventListener("click", function (ev) {
+      if (!F.nome.value.trim() || !F.jogo.value.trim()) {
+        ev.preventDefault(); status.textContent = "Preencha pelo menos o nome do mod e o jogo."; return;
+      }
+      var q = { title: "[Mod] " + F.nome.value.trim(), titulo: F.nome.value.trim(), jogo: F.jogo.value.trim(),
+        autor: F.autor.value.trim(), versao: F.versao.value.trim(), loader: F.req.value.trim(),
+        categoria: F.cat.value, descricao: F.desc.value.trim(), link: F.link.value.trim() };
+      var url = formBase();
+      Object.keys(q).forEach(function (k) { if (q[k]) url += "&" + k + "=" + encodeURIComponent(q[k]); });
+      go.href = url;
+    });
+  })();
+
   // ---------- menu lateral ----------
   var drawer = $("drawer"), overlay = $("overlay"), menuBtn = $("menu-btn");
   function openDrawer() {

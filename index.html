@@ -12,7 +12,7 @@
   <meta property="og:description" content="Descubra e divulgue jogos indie. Sem anúncios, sem rastreadores.">
   <meta property="og:image" content="https://brbraian0.github.io/indie_gam3s/img/preview.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,7 +34,7 @@
     <header class="top">
       <div class="brandrow">
         <button id="menu-btn" class="ic glass" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg class="ico"><use href="#i-menu"/></svg></button>
-        <a class="logo" href="#top"><img src="img/logo.svg?v=9" alt="" width="36" height="36">Indie Spotlight</a>
+        <a class="logo" href="#top"><img src="img/logo.svg?v=10" alt="" width="36" height="36">Indie Spotlight</a>
       </div>
       <button id="theme" class="ic glass" type="button" aria-label="Alternar tema claro/escuro"><svg class="ico"><use href="#i-moon"/></svg></button>
     </header>
@@ -108,6 +108,25 @@
       <p class="muted small">Arquivos enviados diretamente ficam limitados a cerca de 25 MB pelo GitHub. Para arquivos maiores, use o link de uma página como Thunderstore, Nexus, CurseForge ou GitHub.</p>
       <p class="muted small">Só envie jogos e mods seus ou com autorização do autor. Conteúdo inadequado ou com arquivos suspeitos é recusado ou removido. Quem baixa um mod deve confiar no autor e fazer backup do jogo antes de instalar.</p>
 
+      <div class="quick glass2" id="quick">
+        <h3>Atalho para mods</h3>
+        <p class="muted small">Escolha o .zip do seu mod. O site lê o arquivo no seu aparelho (nada é enviado) e abre o formulário já preenchido.</p>
+        <label class="f">Arquivo .zip do mod<input id="q-zip" type="file" accept=".zip,application/zip"></label>
+        <label class="f">Nome do mod<input id="q-nome" type="text" autocomplete="off"></label>
+        <label class="f">Versão<input id="q-versao" type="text" autocomplete="off"></label>
+        <label class="f">Jogo do mod<input id="q-jogo" type="text" placeholder="Ex.: Valheim" autocomplete="off"></label>
+        <label class="f">Autor<input id="q-autor" type="text" autocomplete="off"></label>
+        <label class="f">Categoria
+          <select id="q-cat"><option>Gameplay</option><option>Visual</option><option>Interface</option><option>Construção</option><option>Conteúdo</option><option>Ferramentas</option><option>Outro</option></select>
+        </label>
+        <label class="f">Descrição curta<input id="q-desc" type="text" autocomplete="off"></label>
+        <label class="f">Requisitos<input id="q-req" type="text" placeholder="Ex.: BepInEx, Jötunn" autocomplete="off"></label>
+        <label class="f">Link da página do mod (opcional)<input id="q-link" type="url" placeholder="https://" autocomplete="off"></label>
+        <p id="q-status" class="muted small" role="status"></p>
+        <a id="q-go" class="btnacc big alt" href="#" target="_blank" rel="noopener">Abrir formulário preenchido</a>
+        <p class="muted small">No GitHub, falta só arrastar o mesmo .zip para o campo <b>Arquivo do mod</b> e tocar em Criar.</p>
+      </div>
+
       <div class="btns">
         <a id="issue-link" class="btnacc big" href="https://github.com/BrBraian0/indie_gam3s/issues/new?template=enviar-jogo.yml" target="_blank" rel="noopener">Enviar jogo</a>
         <a id="mod-issue-link" class="btnacc big alt" href="https://github.com/BrBraian0/indie_gam3s/issues/new?template=enviar-mod.yml" target="_blank" rel="noopener">Enviar mod</a>
@@ -125,7 +144,7 @@
 <div id="overlay" class="overlay" hidden></div>
   <aside id="drawer" class="drawer glass" aria-hidden="true" aria-label="Menu">
     <div class="drawer-head">
-      <span class="logo"><img src="img/logo.svg?v=9" alt="" width="32" height="32">Indie Spotlight</span>
+      <span class="logo"><img src="img/logo.svg?v=10" alt="" width="32" height="32">Indie Spotlight</span>
       <button id="drawer-close" class="ic glass" type="button" aria-label="Fechar menu"><svg class="ico"><use href="#i-close"/></svg></button>
     </div>
     <nav class="drawer-nav" aria-label="Seções">
@@ -156,8 +175,8 @@
     </div>
   </div>
 
-  <script src="games.js?v=9"></script>
-  <script src="mods.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="games.js?v=10"></script>
+  <script src="mods.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

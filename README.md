@@ -12,10 +12,6 @@
 | | Jogo | Gêneros | Status |
 |---|---|---|---|
 | <img src="img/simulador-voo.svg" width="160"> | **Voo sobre Terreno Low-Poly** | Simulação, Exploração | Em desenvolvimento |
-| <img src="img/estrada-neon.svg" width="160"> | Estrada Neon *(exemplo)* | Corrida, Arcade | Em desenvolvimento |
-| <img src="img/reino-cinzas.svg" width="160"> | Reino de Cinzas *(exemplo)* | RPG, Ação | Lançado |
-| <img src="img/pequeno-farol.svg" width="160"> | Pequeno Farol *(exemplo)* | Aventura, Puzzle | Demo |
-| <img src="img/reino-construcao.svg" width="160"> | Reino em Construção *(exemplo)* | Estratégia, Simulação | Em desenvolvimento |
 
 ## ▶ Ver localmente
 Abra o `index.html` no navegador. Não precisa instalar nada.

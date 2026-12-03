@@ -24,7 +24,7 @@
 
 <table>
   <tr>
-    <td width="220"><a href="https://brbraian0.github.io/indie_gam3s/#jogo=voo-sobre-terreno-low-poly"><img src="img/simulador-voo.svg" width="220" alt="Voo sobre Terreno Low-Poly"></a></td>
+    <td width="220"><a href="https://brbraian0.github.io/indie_gam3s/#jogo=voo-sobre-terreno-low-poly"><img src="img/simulador-voo.jpg" width="220" alt="Voo sobre Terreno Low-Poly"></a></td>
     <td>
       <b>Voo sobre Terreno Low-Poly</b><br>
       Simulador de voo 3D com terreno procedural, biomas, rios e ruínas. Roda no navegador, inclusive no celular.<br><br>

@@ -8,7 +8,7 @@
 window.GAMES = [
   {
     titulo: "Voo sobre Terreno Low-Poly",
-    capa: "img/simulador-voo.svg",
+    capa: "img/simulador-voo.jpg",
     dev: "Braian",
     generos: ["Simulação", "Exploração"],
     plataformas: ["Navegador", "Android", "PC"],

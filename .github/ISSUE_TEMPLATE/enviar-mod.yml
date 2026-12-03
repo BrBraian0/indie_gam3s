@@ -1,12 +1,13 @@
-name: Enviar um mod
-description: Compartilhe um mod de jogo na vitrine
+name: 🧩 Enviar um mod
+description: Compartilhe um mod de jogo na vitrine (só preencher os campos)
 title: "[Mod] "
-labels: ["novo-mod"]
+labels: ["mod", "novo-mod"]
 body:
   - type: markdown
     attributes:
       value: |
-        Preencha os campos. Os marcados com * são obrigatórios.
+        Basta preencher os campos. Os marcados com * são obrigatórios.
+        Esta mensagem recebe a etiqueta **mod** automaticamente.
         Informe o link da página do mod, o arquivo .zip, ou os dois.
   - type: input
     id: titulo
@@ -18,7 +19,7 @@ body:
     id: jogo
     attributes:
       label: Jogo do mod
-      description: Para qual jogo ele foi feito. Ex.: Valheim, Minecraft
+      description: "Para qual jogo ele foi feito. Ex.: Valheim, Minecraft"
     validations:
       required: true
   - type: input
@@ -40,7 +41,7 @@ body:
     id: loader
     attributes:
       label: Requisitos / mod loader
-      description: O que precisa instalar antes. Ex.: BepInEx, Jötunn, Fabric, Forge
+      description: "O que precisa instalar antes. Ex.: BepInEx, Jötunn, Fabric, Forge"
   - type: dropdown
     id: categoria
     attributes:
@@ -89,7 +90,7 @@ body:
     id: tags
     attributes:
       label: Tags (opcional)
-      description: Ex.: construção, armas, visual
+      description: "Ex.: construção, armas, visual"
   - type: checkboxes
     id: aceite
     attributes:

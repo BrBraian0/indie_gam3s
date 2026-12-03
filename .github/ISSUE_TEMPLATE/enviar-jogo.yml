@@ -1,12 +1,13 @@
-name: Enviar um jogo
-description: Divulgue o seu jogo indie na vitrine
+name: 🎮 Enviar um jogo
+description: Divulgue o seu jogo indie na vitrine (só preencher os campos)
 title: "[Jogo] "
-labels: ["novo-jogo"]
+labels: ["jogo", "novo-jogo"]
 body:
   - type: markdown
     attributes:
       value: |
-        Preencha os campos abaixo. Os marcados com * são obrigatórios.
+        Basta preencher os campos abaixo. Os marcados com * são obrigatórios.
+        Esta mensagem recebe a etiqueta **jogo** automaticamente.
         Para a capa, arraste a imagem para o campo "Capa".
   - type: input
     id: titulo
@@ -20,20 +21,34 @@ body:
       label: Nome do dev ou estúdio
     validations:
       required: true
-  - type: input
+  - type: checkboxes
     id: generos
     attributes:
       label: Gêneros
-      description: Separe por vírgula. Ex.: Corrida, Arcade
-    validations:
-      required: true
-  - type: input
+      description: Marque todos que combinam.
+      options:
+        - label: Ação
+        - label: Aventura
+        - label: Arcade
+        - label: Corrida
+        - label: Plataforma
+        - label: Puzzle
+        - label: RPG
+        - label: Simulação
+        - label: Estratégia
+        - label: Terror
+        - label: Sobrevivência
+        - label: Outro
+  - type: checkboxes
     id: plataformas
     attributes:
       label: Plataformas
-      description: Ex.: PC, Android, iOS, Navegador
-    validations:
-      required: true
+      options:
+        - label: PC
+        - label: Android
+        - label: iOS
+        - label: Navegador
+        - label: Console
   - type: textarea
     id: descricao
     attributes:
@@ -72,7 +87,7 @@ body:
     id: tags
     attributes:
       label: Tags (opcional)
-      description: Ex.: pixel art, multiplayer, relaxante
+      description: "Ex.: pixel art, multiplayer, relaxante"
   - type: input
     id: jogar
     attributes:

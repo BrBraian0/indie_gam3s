@@ -1,1 +1,5 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
+contact_links:
+  - name: 🌐 Ver o site Indie Spotlight
+    url: https://brbraian0.github.io/indie_gam3s/
+    about: Veja os jogos e mods já publicados.

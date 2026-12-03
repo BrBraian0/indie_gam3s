@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indie Spotlight — vitrine de jogos indie</title>
+  <meta name="description" content="Descubra e divulgue jogos indie. Uma vitrine feita por devs, para devs e jogadores.">
+  <meta name="theme-color" content="#0f1020">
+  <meta property="og:image" content="img/hero.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">✦ Indie Spotlight</a>
+    <nav>
+      <a href="#jogos">Jogos</a>
+      <a href="#enviar">Divulgue o seu</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-art" src="img/hero.svg" alt="" aria-hidden="true">
+      <h1>Jogos indie que merecem ser vistos</h1>
+      <p>Uma vitrine aberta para desenvolvedores independentes mostrarem seus jogos — e para jogadores descobrirem a próxima obsessão.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#jogos">Explorar jogos</a>
+        <a class="btn" href="#enviar">Divulgar meu jogo</a>
+      </div>
+    </section>
+
+    <section id="jogos" class="section">
+      <div class="section-head">
+        <h2>Jogos</h2>
+        <span id="count" class="muted"></span>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Buscar por nome, dev ou tag…" aria-label="Buscar jogos">
+        <select id="genre" aria-label="Gênero"><option value="">Todos os gêneros</option></select>
+        <select id="platform" aria-label="Plataforma"><option value="">Todas as plataformas</option></select>
+      </div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <p id="empty" class="muted center" hidden>Nenhum jogo encontrado com esses filtros.</p>
+    </section>
+
+    <section id="enviar" class="section card-box">
+      <h2>Divulgue o seu jogo</h2>
+      <p>Faz jogos? Adicione o seu à vitrine, é grátis. Você pode:</p>
+      <ol>
+        <li>Abrir uma <a id="issue-link" href="#" target="_blank" rel="noopener">issue no GitHub</a> com os dados do jogo, ou</li>
+        <li>Editar o arquivo <code>games.js</code> e abrir um Pull Request.</li>
+      </ol>
+      <p class="muted">Campos: título, dev, gêneros, plataformas, descrição curta, link (itch.io, Steam, site…) e status.</p>
+    </section>
+
+    <section id="sobre" class="section">
+      <h2>Sobre</h2>
+      <p>O Indie Spotlight é um projeto aberto e sem fins lucrativos para dar visibilidade a jogos independentes. Sem anúncios, sem rastreadores.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Feito com ♥ por devs indie</span>
+  </footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <button id="m-close" class="close" aria-label="Fechar">✕</button>
+      <div id="m-cover" class="cover big"></div>
+      <h3 id="m-title"></h3>
+      <p id="m-meta" class="muted"></p>
+      <p id="m-desc"></p>
+      <div id="m-tags" class="tags"></div>
+      <div class="m-actions">
+        <a id="m-play" class="btn primary" target="_blank" rel="noopener" hidden>▶ Jogar agora</a>
+        <a id="m-link" class="btn" target="_blank" rel="noopener">Ver o jogo ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

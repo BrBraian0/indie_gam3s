@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f80ff"/><stop offset="1" stop-color="#bfe6ff"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#s)"/>
+<ellipse cx="150" cy="90" rx="70" ry="20" fill="#fff" opacity=".85"/><ellipse cx="200" cy="80" rx="50" ry="16" fill="#fff" opacity=".85"/>
+<ellipse cx="620" cy="130" rx="80" ry="20" fill="#fff" opacity=".7"/>
+<circle cx="690" cy="70" r="30" fill="#fff6c9"/>
+<polygon points="0,300 120,220 220,290 340,200 460,290 560,230 700,300 800,250 800,450 0,450" fill="#5aa469"/>
+<polygon points="340,200 305,245 340,238 365,258 390,236 420,246" fill="#f4f8ff"/>
+<polygon points="0,350 140,300 280,350 430,310 590,360 720,320 800,345 800,450 0,450" fill="#3f8a55"/>
+<polygon points="0,400 180,370 360,410 540,375 800,415 800,450 0,450" fill="#2c6b42"/>
+<g fill="#1f5a35"><polygon points="90,350 105,310 120,350"/><polygon points="130,360 142,326 154,360"/><polygon points="600,370 615,330 630,370"/><polygon points="640,376 652,344 664,376"/></g>
+<path d="M300 330 Q340 345 380 330 T470 340" stroke="#59b7ff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
+<g transform="translate(400 190) rotate(-8)"><polygon points="-70,0 70,10 -70,22 -52,11" fill="#e8ecf5"/><polygon points="-20,11 10,-34 22,11" fill="#ff5a4d"/><polygon points="-20,11 10,52 22,11" fill="#c94238"/><polygon points="-70,5 -86,-8 -60,11" fill="#ff5a4d"/></g>
+</svg>

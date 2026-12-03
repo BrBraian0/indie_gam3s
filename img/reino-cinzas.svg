@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a14"/><stop offset="1" stop-color="#e2692f"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#s)"/>
+<circle cx="560" cy="150" r="46" fill="#ffd9a0" opacity=".9"/>
+<g fill="#fff" opacity=".3"><circle cx="100" cy="80" r="2"/><circle cx="240" cy="140" r="1.5"/><circle cx="700" cy="60" r="2"/><circle cx="420" cy="70" r="1.5"/></g>
+<polygon points="0,330 150,250 260,320 400,230 520,320 650,260 800,330 800,450 0,450" fill="#3a2a2a"/>
+<g fill="#1f1616"><rect x="300" y="230" width="40" height="120"/><polygon points="296,230 320,196 344,230"/><rect x="350" y="270" width="70" height="80"/><rect x="430" y="210" width="36" height="140"/><polygon points="426,210 448,176 470,210"/><rect x="330" y="215" width="14" height="14" fill="#e2692f"/></g>
+<polygon points="0,380 200,340 400,385 620,345 800,380 800,450 0,450" fill="#150e0e"/>
+<g transform="translate(150 360)"><rect x="-6" y="-40" width="12" height="40" fill="#0b0707"/><circle cx="0" cy="-48" r="8" fill="#0b0707"/><rect x="8" y="-60" width="3" height="46" fill="#cfd6e4"/></g>
+<g fill="#ff9a3c" opacity=".8"><circle cx="520" cy="300" r="3"/><circle cx="540" cy="270" r="2"/><circle cx="500" cy="250" r="2.5"/><circle cx="560" cy="230" r="2"/></g>
+</svg>

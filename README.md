@@ -47,6 +47,15 @@
 
 > **O que é uma *issue*?** É uma mensagem aberta dentro do repositório. Aqui ela serve como caixa de entrada de jogos.
 
+## 🧩 Compartilhe um mod
+
+1. Abra o **[formulário de mod](https://github.com/BrBraian0/indie_gam3s/issues/new?template=enviar-mod.yml)**.
+2. Informe nome, jogo, autor, categoria, descrição e como instalar.
+3. Mande o **link** da página do mod, o **arquivo .zip** (até cerca de 25 MB), ou os dois.
+4. Toque em **Submit new issue**. O mod entra na aba Mods depois de revisado.
+
+> Só envie mods seus ou com autorização do autor. Arquivos são conferidos antes de entrar, mas quem baixa deve sempre fazer backup do jogo.
+
 ---
 
 ## 🛠️ Para quem mexe no código

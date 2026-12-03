@@ -1,0 +1,103 @@
+name: Enviar um mod
+description: Compartilhe um mod de jogo na vitrine
+title: "[Mod] "
+labels: ["novo-mod"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha os campos. Os marcados com * são obrigatórios.
+        Informe o link da página do mod, o arquivo .zip, ou os dois.
+  - type: input
+    id: titulo
+    attributes:
+      label: Nome do mod
+    validations:
+      required: true
+  - type: input
+    id: jogo
+    attributes:
+      label: Jogo do mod
+      description: Para qual jogo ele foi feito. Ex.: Valheim, Minecraft
+    validations:
+      required: true
+  - type: input
+    id: autor
+    attributes:
+      label: Autor
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do mod
+      placeholder: 1.0.0
+  - type: input
+    id: versao_jogo
+    attributes:
+      label: Versão do jogo compatível (opcional)
+  - type: input
+    id: loader
+    attributes:
+      label: Requisitos / mod loader
+      description: O que precisa instalar antes. Ex.: BepInEx, Jötunn, Fabric, Forge
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoria
+      options:
+        - Gameplay
+        - Visual
+        - Interface
+        - Construção
+        - Conteúdo
+        - Ferramentas
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição curta
+      description: De 1 a 2 frases sobre o que o mod faz.
+    validations:
+      required: true
+  - type: textarea
+    id: instalar
+    attributes:
+      label: Como instalar
+      description: Passo a passo curto.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link da página do mod
+      description: Thunderstore, Nexus, CurseForge, Modrinth, GitHub...
+      placeholder: https://
+  - type: textarea
+    id: arquivo
+    attributes:
+      label: Arquivo do mod (.zip)
+      description: Arraste o .zip para cá (o GitHub limita anexos a cerca de 25 MB). Se o arquivo for maior, use o link acima.
+  - type: textarea
+    id: capa
+    attributes:
+      label: Capa
+      description: Arraste um print ou arte do mod. Se não tiver, deixe em branco.
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (opcional)
+      description: Ex.: construção, armas, visual
+  - type: checkboxes
+    id: aceite
+    attributes:
+      label: Confirmações
+      options:
+        - label: O mod é meu (ou tenho autorização do autor para divulgá-lo).
+          required: true
+        - label: O arquivo não contém vírus, código malicioso nem conteúdo pirata.
+          required: true
+        - label: O conteúdo é adequado para todos os públicos.
+          required: true

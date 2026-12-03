@@ -12,7 +12,7 @@
   <meta property="og:description" content="Descubra e divulgue jogos indie. Sem anúncios, sem rastreadores.">
   <meta property="og:image" content="https://brbraian0.github.io/indie_gam3s/img/preview.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -24,12 +24,18 @@
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-mod" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4h2a2 2 0 1 0 0-4H6V6h4z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.600 11.600 0 0 0-6 0C6.500 2.600 5.500 3 5.500 3a4.400 4.400 0 0 0-.1 3.300A4.700 4.700 0 0 0 4 9.500c0 4.600 2.800 5.700 5.500 6a3 3 0 0 0-.8 2.300V21"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   </svg>
 
   <div class="wrap" id="top">
     <header class="top">
-      <a class="logo" href="#top"><img src="img/logo.svg?v=4" alt="" width="36" height="36">Indie Spotlight</a>
+      <div class="brandrow">
+        <button id="menu-btn" class="ic glass" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><svg class="ico"><use href="#i-menu"/></svg></button>
+        <a class="logo" href="#top"><img src="img/logo.svg?v=8" alt="" width="36" height="36">Indie Spotlight</a>
+      </div>
       <button id="theme" class="ic glass" type="button" aria-label="Alternar tema claro/escuro"><svg class="ico"><use href="#i-moon"/></svg></button>
     </header>
 
@@ -50,23 +56,32 @@
       <p id="empty" class="muted" hidden>Nenhum jogo encontrado.</p>
     </section>
 
+    <section id="mods">
+      <div class="sec"><h2>Mods</h2><span id="mod-count" class="muted"></span></div>
+      <div id="mod-tabs" class="tabs" role="tablist" aria-label="Jogos dos mods"></div>
+      <div id="mod-grid" class="cards" aria-live="polite"></div>
+      <div id="mod-empty" class="empty-box glass" hidden>
+        <p id="mod-empty-text">Ainda não há mods por aqui. Seja o primeiro a compartilhar!</p>
+        <a class="btnacc" href="#enviar">Enviar mod</a>
+      </div>
+    </section>
+
     <section id="enviar" class="send glass">
-      <h2>Divulgue o seu jogo</h2>
+      <h2>Divulgue o seu jogo ou mod</h2>
       <p class="muted">É grátis. Você precisa de uma conta no GitHub (também grátis).</p>
 
       <h3>Como enviar</h3>
       <ol class="steps">
-        <li><span>Toque em <b>Enviar jogo</b> abaixo. Se pedir, entre na sua conta do GitHub ou crie uma.</span></li>
-        <li><span>Preencha o formulário com os dados do seu jogo (veja a lista).</span></li>
-        <li><span>Arraste a imagem de capa para o campo <b>Capa</b>.</span></li>
+        <li><span>Toque em <b>Enviar jogo</b> ou <b>Enviar mod</b> abaixo. Se pedir, entre na sua conta do GitHub ou crie uma.</span></li>
+        <li><span>Preencha o formulário com os dados (veja as listas).</span></li>
+        <li><span>Arraste a imagem de capa para o campo <b>Capa</b>. No caso de um mod, arraste também o <b>.zip</b>, se quiser enviar o arquivo.</span></li>
         <li><span>Toque em <b>Submit new issue</b> (Enviar) para mandar.</span></li>
-        <li><span>Pronto: o jogo é adicionado à vitrine depois de revisado.</span></li>
+        <li><span>Pronto: o envio é revisado e, se estiver tudo certo, entra na vitrine.</span></li>
       </ol>
 
-      <h3>O que enviar</h3>
+      <h3>Jogo: o que enviar</h3>
       <ul class="fields">
-        <li><b>Título</b> do jogo</li>
-        <li><b>Nome do dev</b> ou estúdio</li>
+        <li><b>Título</b> e <b>nome do dev</b> ou estúdio</li>
         <li><b>Gêneros</b> (ex.: Corrida, Aventura)</li>
         <li><b>Plataformas</b> (PC, Android, iOS, Navegador)</li>
         <li><b>Descrição curta</b>, de 1 a 2 frases</li>
@@ -75,9 +90,23 @@
         <li><b>Imagem de capa</b> (print ou arte)</li>
         <li class="opt">Opcional: ano, tags e link para jogar no navegador</li>
       </ul>
-      <p class="muted small">Só envie jogos seus ou com autorização do autor. Podemos recusar ou remover conteúdo inadequado.</p>
 
-      <a id="issue-link" class="btnacc big" href="https://github.com/BrBraian0/indie_gam3s/issues/new?template=enviar-jogo.yml" target="_blank" rel="noopener">Enviar jogo</a>
+      <h3>Mod: o que enviar</h3>
+      <ul class="fields">
+        <li><b>Nome do mod</b>, <b>jogo</b> e <b>autor</b></li>
+        <li><b>Categoria</b> (Gameplay, Visual, Interface…)</li>
+        <li><b>Descrição curta</b> e <b>como instalar</b></li>
+        <li><b>Link da página</b> do mod, o <b>arquivo .zip</b>, ou os dois</li>
+        <li><b>Requisitos</b> (ex.: BepInEx, Fabric)</li>
+        <li class="opt">Opcional: versão, capa e tags</li>
+      </ul>
+      <p class="muted small">Arquivos enviados diretamente ficam limitados a cerca de 25 MB pelo GitHub. Para arquivos maiores, use o link de uma página como Thunderstore, Nexus, CurseForge ou GitHub.</p>
+      <p class="muted small">Só envie jogos e mods seus ou com autorização do autor. Conteúdo inadequado ou com arquivos suspeitos é recusado ou removido. Quem baixa um mod deve confiar no autor e fazer backup do jogo antes de instalar.</p>
+
+      <div class="btns">
+        <a id="issue-link" class="btnacc big" href="https://github.com/BrBraian0/indie_gam3s/issues/new?template=enviar-jogo.yml" target="_blank" rel="noopener">Enviar jogo</a>
+        <a id="mod-issue-link" class="btnacc big alt" href="https://github.com/BrBraian0/indie_gam3s/issues/new?template=enviar-mod.yml" target="_blank" rel="noopener">Enviar mod</a>
+      </div>
       <p class="muted small">Não tem GitHub? <a id="no-gh" href="https://github.com/signup" target="_blank" rel="noopener">Criar conta grátis</a>.</p>
     </section>
 
@@ -88,12 +117,21 @@
     </section>
   </div>
 
-  <nav class="nav glass" aria-label="Navegação">
-    <a href="#top" data-sec="top"><svg class="ico"><use href="#i-home"/></svg>Início</a>
-    <a href="#jogos" data-sec="jogos"><svg class="ico"><use href="#i-pad"/></svg>Jogos</a>
-    <a href="#enviar" data-sec="enviar"><svg class="ico"><use href="#i-plus"/></svg>Enviar</a>
-    <a href="#sobre" data-sec="sobre"><svg class="ico"><use href="#i-info"/></svg>Sobre</a>
-  </nav>
+<div id="overlay" class="overlay" hidden></div>
+  <aside id="drawer" class="drawer glass" aria-hidden="true" aria-label="Menu">
+    <div class="drawer-head">
+      <span class="logo"><img src="img/logo.svg?v=8" alt="" width="32" height="32">Indie Spotlight</span>
+      <button id="drawer-close" class="ic glass" type="button" aria-label="Fechar menu"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="drawer-nav" aria-label="Seções">
+      <a class="item" href="#top" data-sec="top"><svg class="ico"><use href="#i-home"/></svg>Início</a>
+      <a class="item" href="#jogos" data-sec="jogos"><svg class="ico"><use href="#i-pad"/></svg>Jogos</a>
+      <a class="item" href="#mods" data-sec="mods"><svg class="ico"><use href="#i-mod"/></svg>Mods</a>
+      <a class="item" href="#enviar" data-sec="enviar"><svg class="ico"><use href="#i-plus"/></svg>Enviar jogo ou mod</a>
+      <a class="item" href="#sobre" data-sec="sobre"><svg class="ico"><use href="#i-info"/></svg>Sobre</a>
+    </nav>
+    <a class="item gh" href="https://github.com/BrBraian0/indie_gam3s" target="_blank" rel="noopener"><svg class="ico"><use href="#i-github"/></svg>Código no GitHub</a>
+  </aside>
 
   <div id="modal" class="modal" hidden>
     <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="m-title">
@@ -103,6 +141,7 @@
       <p id="m-meta" class="muted"></p>
       <p id="m-desc"></p>
       <div id="m-tags" class="chips"></div>
+      <div id="m-note" class="note" hidden></div>
       <div class="row">
         <a id="m-play" class="play" target="_blank" rel="noopener" hidden>▶ Jogar agora</a>
         <a id="m-link" class="pill glass" target="_blank" rel="noopener">Ver o jogo ↗</a>
@@ -112,7 +151,8 @@
     </div>
   </div>
 
-  <script src="games.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="games.js?v=8"></script>
+  <script src="mods.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

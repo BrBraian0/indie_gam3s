@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   var games = window.GAMES || [];
+  var mods = window.MODS || [];
   var $ = function (id) { return document.getElementById(id); };
 
   function slug(t) {
@@ -8,6 +9,7 @@
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   }
   games.forEach(function (g) { g.id = g.id || slug(g.titulo); });
+  mods.forEach(function (m) { m.id = m.id || slug(m.titulo); m.isMod = true; });
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -25,7 +27,7 @@
     if (g.capa) return "background-image:url('" + encodeURI(g.capa) + "')";
     return "background:linear-gradient(135deg," + (g.cor1 || "#ef4444") + "," + (g.cor2 || "#3b82f6") + ")";
   }
-  function safeUrl(u) { return /^(https?:\/\/|jogos\/)/i.test(u || "") ? u : ""; }
+  function safeUrl(u) { return /^(https?:\/\/|jogos\/|mods\/)/i.test(u || "") ? u : ""; }
 
   // ---------- tema ----------
   var root = document.documentElement;
@@ -40,12 +42,14 @@
   (function () {
     var host = location.hostname, path = location.pathname.split("/").filter(Boolean);
     if (host.endsWith(".github.io") && path[0]) {
-      $("issue-link").href = "https://github.com/" + host.split(".")[0] + "/" + path[0] + "/issues/new?template=enviar-jogo.yml";
+      var base = "https://github.com/" + host.split(".")[0] + "/" + path[0] + "/issues/new?template=";
+      $("issue-link").href = base + "enviar-jogo.yml";
+      $("mod-issue-link").href = base + "enviar-mod.yml";
     }
   })();
 
   // ---------- link do jogo ----------
-  function gameUrl(g) { return location.origin + location.pathname + "#jogo=" + g.id; }
+  function gameUrl(g) { return location.origin + location.pathname + (g.isMod ? "#mod=" : "#jogo=") + g.id; }
   function share(g, done) {
     var url = gameUrl(g);
     if (navigator.share) { navigator.share({ title: g.titulo, url: url }).catch(function () {}); return; }
@@ -142,22 +146,35 @@
   function openModal(g) {
     current = g;
     var cover = $("m-cover"); cover.setAttribute("style", coverStyle(g));
-    cover.textContent = g.capa ? "" : (g.emoji || "🎮");
+    cover.textContent = g.capa ? "" : (g.emoji || (g.isMod ? "🧩" : "🎮"));
     $("m-title").textContent = g.titulo;
-    $("m-meta").textContent = [g.dev, g.ano, g.status].filter(Boolean).join(" · ");
+    $("m-meta").textContent = g.isMod
+      ? ["Mod de " + g.jogo, g.autor, g.versao ? "v" + g.versao : ""].filter(Boolean).join(" · ")
+      : [g.dev, g.ano, g.status].filter(Boolean).join(" · ");
     $("m-desc").textContent = g.descricao || "";
     var tags = $("m-tags"); tags.textContent = "";
-    (g.generos || []).concat(g.plataformas || [], g.tags || []).forEach(function (t) { tags.appendChild(el("span", "chip", t)); });
+    var tl = g.isMod ? [g.categoria, g.loader].concat(g.tags || []) : (g.generos || []).concat(g.plataformas || [], g.tags || []);
+    tl.filter(Boolean).forEach(function (t) { tags.appendChild(el("span", "chip", t)); });
+    var note = $("m-note"); note.textContent = "";
+    if (g.isMod && g.instalar) {
+      note.appendChild(el("p", null, "Como instalar: " + g.instalar));
+      note.appendChild(el("p", null, "Faça backup do jogo antes e baixe só de autores em que você confia."));
+      note.hidden = false;
+    } else { note.hidden = true; }
     var play = $("m-play"), link = $("m-link");
-    if (safeUrl(g.jogar)) { play.href = g.jogar; play.hidden = false; } else { play.hidden = true; }
+    var main = g.isMod ? g.arquivo : g.jogar;
+    play.textContent = g.isMod ? "⬇ Baixar arquivo" : "▶ Jogar agora";
+    if (safeUrl(main)) { play.href = main; play.hidden = false; } else { play.hidden = true; }
+    link.textContent = g.isMod ? "Página do mod ↗" : "Ver o jogo ↗";
     if (/^https?:\/\//i.test(g.link || "")) { link.href = g.link; link.hidden = false; } else { link.hidden = true; }
     $("m-toast").hidden = true;
     modal.hidden = false; document.body.style.overflow = "hidden";
-    if (location.hash !== "#jogo=" + g.id) history.replaceState(null, "", "#jogo=" + g.id);
+    var h = (g.isMod ? "#mod=" : "#jogo=") + g.id;
+    if (location.hash !== h) history.replaceState(null, "", h);
   }
   function closeModal() {
     modal.hidden = true; document.body.style.overflow = "";
-    if (location.hash.indexOf("#jogo=") === 0) history.replaceState(null, "", location.pathname + location.search);
+    if (/^#(jogo|mod)=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   }
   $("m-close").addEventListener("click", closeModal);
   modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
@@ -168,23 +185,90 @@
   });
 
   function openFromHash() {
-    var m = location.hash.match(/^#jogo=(.+)$/);
+    var m = location.hash.match(/^#(jogo|mod)=(.+)$/);
     if (!m) return;
-    var g = games.filter(function (x) { return x.id === decodeURIComponent(m[1]); })[0];
+    var list = m[1] === "mod" ? mods : games;
+    var g = list.filter(function (x) { return x.id === decodeURIComponent(m[2]); })[0];
     if (g) openModal(g);
   }
 
-  // ---------- barra de baixo: item ativo ----------
-  var links = document.querySelectorAll(".nav a");
+  // ---------- mods ----------
+  var modGame = "";
+  function renderModTabs() {
+    var set = {};
+    mods.forEach(function (m) { if (m.jogo) set[m.jogo] = 1; });
+    var tabs = $("mod-tabs"); tabs.textContent = "";
+    tabs.hidden = mods.length === 0;
+    [""].concat(Object.keys(set).sort()).forEach(function (v) {
+      var b = el("button", "tab glass", v || "Todos");
+      b.type = "button"; b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", v === modGame ? "true" : "false");
+      b.addEventListener("click", function () { modGame = v; renderModTabs(); renderMods(); });
+      tabs.appendChild(b);
+    });
+  }
+  function renderMods() {
+    var q = $("search").value.trim().toLowerCase();
+    var list = mods.filter(function (m) {
+      var hay = [m.titulo, m.jogo, m.autor, m.descricao, m.categoria, m.loader].concat(m.tags || []).join(" ").toLowerCase();
+      return (!q || hay.indexOf(q) > -1) && (!modGame || m.jogo === modGame);
+    });
+    var grid = $("mod-grid"); grid.textContent = "";
+    list.forEach(function (m) {
+      var c = el("button", "card"); c.type = "button";
+      var img = el("div", "img"); img.setAttribute("style", coverStyle(m));
+      if (!m.capa) img.textContent = m.emoji || "🧩";
+      c.appendChild(img);
+      if (m.categoria) c.appendChild(el("span", "badge", m.categoria));
+      var bt = el("div", "bt");
+      bt.appendChild(el("b", null, m.titulo));
+      bt.appendChild(el("small", null, [m.jogo, m.autor].filter(Boolean).join(" · ")));
+      c.appendChild(bt);
+      c.addEventListener("click", function () { openModal(m); });
+      grid.appendChild(c);
+    });
+    if (mods.length) {
+      var add = el("a", "card add"); add.href = "#enviar";
+      var inner = el("div"); var plus = el("span"); plus.appendChild(icon("plus"));
+      inner.appendChild(plus); inner.appendChild(document.createTextNode("Seu mod aqui"));
+      add.appendChild(inner); grid.appendChild(add);
+    }
+    $("mod-empty").hidden = list.length > 0;
+    $("mod-empty-text").textContent = mods.length
+      ? "Nenhum mod encontrado com esse filtro."
+      : "Ainda não há mods por aqui. Seja o primeiro a compartilhar!";
+    $("mod-count").textContent = list.length + (list.length === 1 ? " mod" : " mods");
+  }
+  $("search").addEventListener("input", renderMods);
+
+  // ---------- menu lateral ----------
+  var drawer = $("drawer"), overlay = $("overlay"), menuBtn = $("menu-btn");
+  function openDrawer() {
+    drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
+    overlay.hidden = false; menuBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+  function closeDrawer() {
+    drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
+    overlay.hidden = true; menuBtn.setAttribute("aria-expanded", "false");
+    if (modal.hidden) document.body.style.overflow = "";
+  }
+  menuBtn.addEventListener("click", openDrawer);
+  $("drawer-close").addEventListener("click", closeDrawer);
+  overlay.addEventListener("click", closeDrawer);
+  drawer.querySelectorAll("a.item").forEach(function (a) { a.addEventListener("click", closeDrawer); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer(); });
+
+  var links = drawer.querySelectorAll(".drawer-nav a");
   function setActive(id) { links.forEach(function (a) { a.classList.toggle("on", a.dataset.sec === id); }); }
   setActive("top");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id === "destaque" ? "top" : e.target.id); });
     }, { rootMargin: "-45% 0px -45% 0px" });
-    ["destaque", "jogos", "enviar", "sobre"].forEach(function (id) { var s = $(id); if (s) io.observe(s); });
+    ["destaque", "jogos", "mods", "enviar", "sobre"].forEach(function (id) { var x = $(id); if (x) io.observe(x); });
   }
 
-  renderFeatured(); renderTabs(); renderList(); openFromHash();
+  renderFeatured(); renderTabs(); renderList(); renderModTabs(); renderMods(); openFromHash();
   window.addEventListener("hashchange", function () { if (modal.hidden) openFromHash(); });
 })();

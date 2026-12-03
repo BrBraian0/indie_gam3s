@@ -2,91 +2,94 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Indie Spotlight — vitrine de jogos indie</title>
-  <meta name="description" content="Descubra e divulgue jogos indie. Uma vitrine feita por devs, para devs e jogadores.">
-  <meta name="theme-color" content="#0d1310">
-  <link rel="icon" type="image/svg+xml" href="img/logo.svg?v=3">
+  <meta name="description" content="Descubra e divulgue jogos indie. Uma vitrine aberta, sem anúncios e sem rastreadores.">
+  <meta name="theme-color" content="#9b1c24">
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg?v=4">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Indie Spotlight — vitrine de jogos indie">
   <meta property="og:description" content="Descubra e divulgue jogos indie. Sem anúncios, sem rastreadores.">
-  <meta property="og:image" content="https://brbraian0.github.io/indie_gam3s/img/preview.png">
+  <meta property="og:image" content="https://brbraian0.github.io/indie_gam3s/img/preview.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#top"><img src="img/logo.svg?v=3" alt="" width="26" height="26"> Indie Spotlight</a>
-    <nav>
-      <a href="#jogos">Jogos</a>
-      <a href="#enviar">Divulgue o seu</a>
-      <a href="#sobre">Sobre</a>
-      <button id="theme" class="icon-btn" type="button" aria-label="Alternar tema claro/escuro">◐</button>
-    </nav>
-  </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="12" r=".6"/><circle cx="18" cy="14" r=".6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
 
-  <main id="top">
-    <section class="hero">
-      <img class="hero-art" src="img/hero.svg?v=3" alt="" aria-hidden="true">
-      <h1>Jogos indie que merecem ser vistos</h1>
-      <p>Uma vitrine aberta para desenvolvedores independentes mostrarem seus jogos — e para jogadores descobrirem a próxima obsessão.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#jogos">Explorar jogos</a>
-        <a class="btn" href="#enviar">Divulgar meu jogo</a>
-      </div>
+  <div class="wrap" id="top">
+    <header class="top">
+      <a class="logo" href="#top"><img src="img/logo.svg?v=4" alt="" width="36" height="36">Indie Spotlight</a>
+      <button id="theme" class="ic glass" type="button" aria-label="Alternar tema claro/escuro"><svg class="ico"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <p class="hi">Vitrine aberta de jogos indie 🎮</p>
+    <h1>Jogos indie que<br>merecem <span>ser vistos</span></h1>
+
+    <label class="search glass">
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input id="search" type="search" placeholder="Buscar jogos, devs ou tags…" aria-label="Buscar jogos">
+    </label>
+    <div id="tabs" class="tabs" role="tablist" aria-label="Gêneros"></div>
+
+    <section id="destaque" aria-label="Jogo em destaque"></section>
+
+    <section id="jogos">
+      <div class="sec"><h2>Jogos</h2><span id="count" class="muted"></span></div>
+      <div id="grid" class="cards" aria-live="polite"></div>
+      <p id="empty" class="muted" hidden>Nenhum jogo encontrado.</p>
     </section>
 
-    <section id="jogos" class="section">
-      <div class="section-head">
-        <h2>Jogos</h2>
-        <span id="count" class="muted"></span>
+    <section id="enviar" class="promo glass">
+      <div>
+        <h2>Faz jogos?</h2>
+        <p>Divulgue o seu na vitrine, é grátis. Abra uma issue no GitHub com título, dev, gêneros, plataformas, descrição curta, link e status.</p>
       </div>
-      <div class="filters">
-        <input id="search" type="search" placeholder="Buscar por nome, dev ou tag…" aria-label="Buscar jogos">
-        <select id="genre" aria-label="Gênero"><option value="">Todos os gêneros</option></select>
-        <select id="platform" aria-label="Plataforma"><option value="">Todas as plataformas</option></select>
-      </div>
-      <div id="grid" class="grid" aria-live="polite"></div>
-      <p id="empty" class="muted center" hidden>Nenhum jogo encontrado com esses filtros.</p>
+      <a id="issue-link" class="btnacc" href="https://github.com/BrBraian0/indie_gam3s/issues/new" target="_blank" rel="noopener">Enviar jogo</a>
     </section>
 
-    <section id="enviar" class="section card-box">
-      <h2>Divulgue o seu jogo</h2>
-      <p>Faz jogos? Adicione o seu à vitrine, é grátis. Você pode:</p>
-      <ol>
-        <li>Abrir uma <a id="issue-link" href="#" target="_blank" rel="noopener">issue no GitHub</a> com os dados do jogo, ou</li>
-        <li>Editar o arquivo <code>games.js</code> e abrir um Pull Request.</li>
-      </ol>
-      <p class="muted">Campos: título, dev, gêneros, plataformas, descrição curta, link (itch.io, Steam, site…) e status.</p>
-    </section>
-
-    <section id="sobre" class="section">
+    <section id="sobre" class="about">
       <h2>Sobre</h2>
       <p>O Indie Spotlight é um projeto aberto e sem fins lucrativos para dar visibilidade a jogos independentes. Sem anúncios, sem rastreadores.</p>
+      <p class="muted small">Feito com ♥ por devs indie</p>
     </section>
-  </main>
+  </div>
 
-  <footer class="footer">
-    <span>Feito com ♥ por devs indie</span>
-  </footer>
+  <nav class="nav glass" aria-label="Navegação">
+    <a href="#top" data-sec="top"><svg class="ico"><use href="#i-home"/></svg>Início</a>
+    <a href="#jogos" data-sec="jogos"><svg class="ico"><use href="#i-pad"/></svg>Jogos</a>
+    <a href="#enviar" data-sec="enviar"><svg class="ico"><use href="#i-plus"/></svg>Enviar</a>
+    <a href="#sobre" data-sec="sobre"><svg class="ico"><use href="#i-info"/></svg>Sobre</a>
+  </nav>
 
   <div id="modal" class="modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
-      <button id="m-close" class="close" aria-label="Fechar">✕</button>
-      <div id="m-cover" class="cover big"></div>
+    <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <button id="m-close" class="ic glass close" type="button" aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
+      <div id="m-cover" class="m-cover"></div>
       <h3 id="m-title"></h3>
       <p id="m-meta" class="muted"></p>
       <p id="m-desc"></p>
-      <div id="m-tags" class="tags"></div>
-      <div class="m-actions">
-        <a id="m-play" class="btn primary" target="_blank" rel="noopener" hidden>▶ Jogar agora</a>
-        <a id="m-link" class="btn" target="_blank" rel="noopener">Ver o jogo ↗</a>
-        <button id="m-share" class="btn" type="button">🔗 Copiar link</button>
+      <div id="m-tags" class="chips"></div>
+      <div class="row">
+        <a id="m-play" class="play" target="_blank" rel="noopener" hidden>▶ Jogar agora</a>
+        <a id="m-link" class="pill glass" target="_blank" rel="noopener">Ver o jogo ↗</a>
+        <button id="m-share" class="ic glass" type="button" aria-label="Copiar link do jogo"><svg class="ico"><use href="#i-link"/></svg></button>
       </div>
+      <p id="m-toast" class="muted small" hidden></p>
     </div>
   </div>
 
-  <script src="games.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="games.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

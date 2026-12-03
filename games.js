@@ -18,7 +18,7 @@ window.GAMES = [
     descricao: "Simulador de voo 3D low-poly com terreno procedural, biomas, rios, ruínas, sobrevivência e exploração a pé. Roda direto no navegador (Three.js), inclusive no celular.",
     tags: ["3D", "Three.js", "mundo procedural", "mobile"],
     link: "https://github.com/BrBraian0/indie_gam3s",
-    // jogar: "jogos/simulador-voo/index.html",   // ← ative quando o HTML do simulador estiver no repositório
+    jogar: "jogos/simulador-voo/index.html",
     cor1: "#2f80ff", cor2: "#bfe6ff", emoji: "✈️"
   },
   {
